@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Noize — Colored noise for focus &amp; sleep</title>
+<meta name="description" content="Pure, synthetic colored noise for focus, sleep, and calm. 16 sounds — white, pink, brown, plus precise frequency bands. No ads, no accounts, fully offline." />
+<meta property="og:title" content="Noize — Colored noise for focus & sleep" />
+<meta property="og:description" content="16 synthetic noise sounds for focus, sleep, and calm. No ads, no accounts, fully offline." />
+<meta property="og:image" content="assets/icon.png" />
+<meta property="og:type" content="website" />
+<link rel="icon" type="image/png" href="assets/icon.png" />
+<style>
+  :root {
+    --bg: #0A0A0B;
+    --panel: #141417;
+    --border: #232327;
+    --text: #EAEAEA;
+    --dim: #8A8A90;
+    --accent: #DCEEFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  header {
+    position: relative;
+    text-align: center;
+    padding: 120px 0 80px;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(220,238,255,0.06), transparent 60%),
+      radial-gradient(circle at 50% 60%, rgba(142,90,60,0.05), transparent 55%);
+  }
+  .badge-dot {
+    width: 54px; height: 54px; border-radius: 50%;
+    background: #EAEAEA;
+    box-shadow: 0 0 50px 8px rgba(234,234,234,0.25);
+    margin: 0 auto 32px;
+  }
+  h1 { font-size: clamp(40px, 8vw, 76px); font-weight: 700; letter-spacing: -0.03em; }
+  .tagline { font-size: clamp(17px, 3vw, 22px); color: var(--dim); margin-top: 18px; max-width: 620px; margin-left: auto; margin-right: auto; }
+  .cta { margin-top: 40px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 14px; font-weight: 600; font-size: 15px;
+    text-decoration: none; transition: transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--text); color: #0A0A0B; }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+  /* Swatch strip */
+  .swatches { display: flex; justify-content: center; gap: 12px; margin-top: 56px; flex-wrap: wrap; }
+  .sw { width: 26px; height: 26px; border-radius: 50%; opacity: .9; }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  .section-title { font-size: clamp(28px, 5vw, 40px); font-weight: 700; letter-spacing: -0.02em; text-align: center; }
+  .section-sub { text-align: center; color: var(--dim); margin-top: 12px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+  /* Features grid */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 48px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 28px;
+  }
+  .card .dot { width: 14px; height: 14px; border-radius: 50%; margin-bottom: 16px; }
+  .card h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .card p { color: var(--dim); font-size: 15px; }
+
+  /* Screens */
+  .screens { display: flex; gap: 32px; justify-content: center; align-items: flex-end; margin-top: 56px; flex-wrap: wrap; }
+  .screens img { border-radius: 28px; border: 1px solid var(--border); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+  .screens .phone { width: 260px; }
+  .screens .pad { width: 380px; border-radius: 22px; }
+
+  /* Privacy banner */
+  .privacy {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+    padding: 48px; text-align: center; margin-top: 24px;
+  }
+  .privacy h2 { font-size: 26px; font-weight: 700; }
+  .privacy p { color: var(--dim); margin-top: 12px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: center; color: var(--dim); font-size: 14px; }
+  footer a { text-decoration: none; color: var(--dim); margin: 0 12px; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 520px) {
+    .screens .pad { width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="badge-dot"></div>
+      <h1>Noize</h1>
+      <p class="tagline">Pure, synthetic colored noise for focus, sleep, and calm — generated entirely on your device.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#">Download on the App Store</a>
+        <a class="btn btn-ghost" href="#features">See features</a>
+      </div>
+      <div class="swatches">
+        <span class="sw" style="background:#8E5A3C"></span>
+        <span class="sw" style="background:#F2A6B0"></span>
+        <span class="sw" style="background:#EAEAEA"></span>
+        <span class="sw" style="background:#9A9A9A"></span>
+        <span class="sw" style="background:#DCEEFF"></span>
+        <span class="sw" style="background:#C97A45"></span>
+        <span class="sw" style="background:#6DAA88"></span>
+        <span class="sw" style="background:#6F70C7"></span>
+        <span class="sw" style="background:#9F88BE"></span>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="section-title">Sound, the way you need it</h2>
+      <p class="section-sub">Sixteen carefully tuned sounds. One tap to play. Nothing to set up.</p>
+      <div class="features">
+        <div class="card">
+          <div class="dot" style="background:#EAEAEA"></div>
+          <h3>16 noise colors</h3>
+          <p>White, pink, brown, grey, infra, ultra, focus, lull — plus eight precise frequency bands from 60 Hz to 8 kHz.</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background:#F2A6B0"></div>
+          <h3>Sleep timer</h3>
+          <p>15, 30, or 60 minutes with a gentle fade-out so it never wakes you when it stops.</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background:#DCEEFF"></div>
+          <h3>Background playback</h3>
+          <p>Keeps playing when you lock your screen or switch apps. Click-free transitions between sounds.</p>
+        </div>
+        <div class="card">
+          <div class="dot" style="background:#6DAA88"></div>
+          <h3>100% on-device</h3>
+          <p>Every sound is generated mathematically — no files, no streaming, no internet required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="screens">
+        <img class="phone" src="assets/iphone.png" alt="Noize on iPhone" />
+        <img class="pad" src="assets/ipad.png" alt="Noize on iPad" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="privacy">
+        <h2>Private by design</h2>
+        <p>Noize collects nothing. No accounts. No ads. No tracking. No analytics. No network connection at all — your settings never leave your device.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div style="margin-bottom:14px;">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support</a>
+      </div>
+      <div>© 2026 Aamir Ahmad · Noize</div>
+    </div>
+  </footer>
+</body>
+</html>
